@@ -68,7 +68,7 @@ export function FeaturedFacility() {
           />
           {/* Top gradient fade to blend seamlessly from section above */}
           <div
-            className="absolute top-0 left-0 right-0 h-32 md:h-48 lg:h-56 z-10 pointer-events-none"
+            className="absolute top-0 left-0 right-0 h-10 md:h-20 lg:h-28 z-10 pointer-events-none"
             style={{
               background:
                 "linear-gradient(to bottom, var(--bg-default) 0%, rgba(11, 13, 15, 0.75) 35%, transparent 100%)",
@@ -76,7 +76,7 @@ export function FeaturedFacility() {
           />
           {/* Bottom gradient fade to blend seamlessly into the section below */}
           <div
-            className="absolute bottom-0 left-0 right-0 h-32 md:h-48 lg:h-56 z-10 pointer-events-none"
+            className="absolute bottom-0 left-0 right-0 h-10 md:h-20 lg:h-28 z-10 pointer-events-none"
             style={{
               background:
                 "linear-gradient(to top, var(--bg-default) 0%, rgba(11, 13, 15, 0.75) 35%, transparent 100%)",

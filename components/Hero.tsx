@@ -29,7 +29,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full h-screen min-h-[600px] flex items-end pt-[var(--nav-height-mobile)] lg:pt-[var(--nav-height-desktop)] overflow-hidden"
+      className="relative w-full h-[100dvh] min-h-[600px] flex items-end pt-[var(--nav-height-mobile)] lg:pt-[var(--nav-height-desktop)] overflow-hidden"
     >
       {/* Background Image / Placeholder */}
       <div className="absolute inset-0 -z-10 w-full h-full overflow-hidden">
@@ -70,7 +70,7 @@ export function Hero() {
       </div>
 
       {/* Main Content */}
-      <div className="container-site w-full pb-16 md:pb-24 lg:pb-32 flex flex-col items-start text-left z-10">
+      <div className="container-site w-full pb-24 md:pb-24 lg:pb-32 flex flex-col items-start text-left z-10">
         <div className="flex flex-col items-start text-left">
           {/* Headline with Line-by-Line Mask Reveal */}
           <h1 className="text-hero text-[var(--text-primary)] mb-8 font-display max-w-[860px]">

@@ -1,0 +1,417 @@
+/**
+ * globals.css — Metroplex Sporting Complex
+ *
+ * Tailwind v4 base import + all CSS custom properties from DESIGN_SYSTEM.md.
+ * This file is the CSS source of truth. design-tokens.json mirrors these values
+ * in machine-readable form but does NOT override this file.
+ *
+ * Sections:
+ *   1. Tailwind v4 import
+ *   2. Design tokens (color, spacing, radius, motion, typography, layout)
+ *   3. Tailwind theme extension (maps tokens into Tailwind's @theme)
+ *   4. Base styles (body, root defaults)
+ *   5. Typography utilities
+ *   6. Focus styles
+ *   7. Scroll & accessibility
+ */
+
+/* ─── 1. Tailwind v4 ─────────────────────────────────────────────────────── */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/*---break---
+ */
+@custom-variant dark (&:is(.dark *));
+
+/* ─── 2. Design Tokens ───────────────────────────────────────────────────── */
+/* Source of truth: DESIGN_SYSTEM.md §3–§8. Do not add arbitrary values.    */
+
+:root {
+  /* Color — Background */
+  --bg-default: #0B0D0F;       /* Primary canvas (~90% of page) */
+  --bg-elevated: #15181B;      /* Cards, raised surfaces */
+  --bg-elevated-2: #1C2024;    /* Nav-on-scroll, modals */
+
+  /* Color — Text */
+  --text-primary: #F5F3EE;     /* Headlines, primary copy — warm off-white */
+  --text-secondary: #9CA3AA;   /* Supporting copy, captions */
+  --text-muted: #6B7178;       /* Fine print, timestamps, least emphasis */
+
+  /* Color — Accent (contextual use only — never decorative) */
+  --accent-turf: #3FA34D;      /* Turf green — turf-related content only */
+  --accent-court: #3B82C4;     /* Court blue — court-related content only */
+
+  /* Color — CTA */
+  --cta-whatsapp: #25D366;     /* WhatsApp green — CTA button ONLY, nowhere else */
+
+  /* Color — Border & Overlay */
+  --border-default: #262B30;
+  --overlay-scrim: rgba(11, 13, 15, 0.55); /* Text-over-image legibility */
+
+  /* Radius — sharp geometry per approved direction */
+  --radius-sm: 2px;    /* Buttons, tags, chips */
+  --radius-md: 4px;    /* Cards, images, inputs */
+  --radius-none: 0px;  /* Full-bleed sections, dividers */
+  /* radius-full / pill shapes: FORBIDDEN per DESIGN_SYSTEM.md §7 */
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 350ms;
+  --duration-slow: 600ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-max: 1440px;
+  --container-padding: clamp(24px, 5vw, 96px);
+
+  /* Nav height */
+  --nav-height-desktop: 72px;
+  --nav-height-mobile: 64px;
+
+  /* Typography — font families (set from next/font/google in layout.tsx) */
+  /* --font-display and --font-body are injected as CSS variables by next/font */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* ─── 3. Tailwind Theme Extension ────────────────────────────────────────── */
+/* Maps CSS custom properties into Tailwind v4's @theme for utility access.  */
+
+@theme inline {
+  /* Colors */
+  --color-bg-default: var(--bg-default);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-elevated-2: var(--bg-elevated-2);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-accent-turf: var(--accent-turf);
+  --color-accent-court: var(--accent-court);
+  --color-cta-whatsapp: var(--cta-whatsapp);
+
+  --color-border-default: var(--border-default);
+
+  /* Border radius */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-none: var(--radius-none);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 350ms;
+  --duration-slow: 600ms;
+
+  /* Typography — font families from next/font */
+  --font-display: var(--font-big-shoulders-display), system-ui, sans-serif;
+  --font-body: var(--font-public-sans), system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ─── 4. Base Styles ─────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Smooth scroll for anchor navigation — does NOT scroll-jack */
+  scroll-behavior: smooth;
+  /* Prevent layout shift from scrollbar appearing/disappearing */
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--bg-default);
+  color: var(--text-primary);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 400;
+  /* Prevent mobile font size inflation */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Remove default margins */
+h1, h2, h3, h4, h5, h6, p, figure, blockquote {
+  margin: 0;
+}
+
+/* Images default to block to avoid inline baseline gap */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Inputs inherit font from body */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* ─── 5. Typography Utilities ─────────────────────────────────────────────── */
+
+/*
+ * Display type — Big Shoulders Display (condensed, athletic)
+ * Used for: H1 (hero), H2 (sections), H3 (cards)
+ */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/*
+ * Body type — Public Sans (clean grotesk)
+ * Used for: body copy, captions, button labels
+ */
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Type scale — mirrors DESIGN_SYSTEM.md §4 */
+.text-hero {
+  font-size: clamp(2.25rem, 6vw, 5.5rem);
+  font-weight: 700;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.text-section-headline {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 600;
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.text-card-title {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.text-body {
+  font-size: 1rem;
+  font-weight: 400;
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+.text-small {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  line-height: 1.4;
+}
+
+.text-button {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+/* Section label — small all-caps category label above headings */
+.text-section-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ─── 6. Focus Styles ─────────────────────────────────────────────────────── */
+/*
+ * Consistent focus-visible styles per DESIGN_SYSTEM.md §16.
+ * 2px --accent-court outline. Never outline: none without a replacement.
+ */
+
+:focus-visible {
+  outline: 2px solid var(--accent-court);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Remove default focus ring only when focus-visible is available */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ─── 7. Scroll & Accessibility ──────────────────────────────────────────── */
+
+/*
+ * Skip-to-main-content link (placed in layout.tsx before the nav).
+ * Visually hidden until focused via keyboard.
+ */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.5rem 1rem;
+  background-color: var(--bg-elevated-2);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: top var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid var(--accent-court);
+  outline-offset: 3px;
+}
+
+/*
+ * Reduced motion — all non-essential animations disabled.
+ * Per DESIGN_SYSTEM.md §14 and AGENTS.md §6.
+ * Framer Motion's useReducedMotion() hook handles JS animations.
+ * This rule handles CSS transitions and animations.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Section container utility ──────────────────────────────────────────── */
+/*
+ * Standard content container. Max 1440px, centered, fluid side padding.
+ * Full-bleed sections (hero, featured facility) do NOT use this class.
+ */
+.container-site {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+/* Section vertical rhythm */
+.section-padding {
+  padding-block: clamp(64px, 10vw, 160px);
+}
+
+/* Overlay scrim for text-over-image legibility */
+.overlay-scrim {
+  background-color: var(--overlay-scrim);
+}
+
+/* ─── 8. Photo Color Grading ("Arena at Dusk") ───────────────────────────── */
+/*
+ * Non-destructive CSS filter applied to all real photo instances site-wide.
+ * Unifies mixed-source phone photography into a coherent, editorial aesthetic:
+ * slightly desaturated, balanced contrast, controlled highlight brightness.
+ */
+
+.photo-grade {
+  filter: saturate(0.9) contrast(1.05) brightness(0.97);
+}
+
+/* Facility-specific fine-tuning for extreme lighting/saturation conditions */
+.photo-grade-swimming {
+  /* Pool: tame electric cyan water so it sits naturally against the dark canvas */
+  filter: saturate(0.55) contrast(1.08) brightness(0.92) hue-rotate(-4deg);
+}
+
+.photo-grade-badminton {
+  /* Badminton: soften neon teal floor and high-saturation blue walls */
+  filter: saturate(0.6) contrast(1.08) brightness(0.93) hue-rotate(-3deg);
+}
+
+.photo-grade-cricket {
+  /* Cricket: tame ultra-vivid lime turf */
+  filter: saturate(0.88) contrast(1.05) brightness(0.96);
+}
+
+.photo-grade-gym {
+  /* Gym: balance turquoise floor under harsh fluorescent lighting */
+  filter: saturate(0.65) contrast(1.06) brightness(0.94);
+}

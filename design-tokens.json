@@ -1,0 +1,94 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "description": "Metroplex Sporting Complex — design tokens. Machine-readable mirror of DESIGN_SYSTEM.md §3–§8. Not consumed directly by the build — CSS custom properties in globals.css are authoritative. Use this file as a reference for tooling, documentation, or future design handoffs.",
+  "color": {
+    "bg": {
+      "default": { "value": "#0B0D0F", "comment": "Primary canvas — ~90% of page background" },
+      "elevated": { "value": "#15181B", "comment": "Cards, raised surfaces" },
+      "elevated2": { "value": "#1C2024", "comment": "Nav-on-scroll, modals" }
+    },
+    "text": {
+      "primary": { "value": "#F5F3EE", "comment": "Headlines, primary copy — warm off-white, not pure white" },
+      "secondary": { "value": "#9CA3AA", "comment": "Supporting copy, captions — VERIFY WCAG AA contrast on --bg-elevated" },
+      "muted": { "value": "#6B7178", "comment": "Least emphasis: fine print, timestamps" }
+    },
+    "accent": {
+      "turf": { "value": "#3FA34D", "comment": "Pulled from real turf green — contextual use only (turf-related content)" },
+      "court": { "value": "#3B82C4", "comment": "Pulled from real court blue — contextual use only (court-related content)" }
+    },
+    "cta": {
+      "whatsapp": { "value": "#25D366", "comment": "WhatsApp brand green — CTA ONLY. Never used elsewhere." }
+    },
+    "border": {
+      "default": { "value": "#262B30", "comment": "Default border / card edge" }
+    },
+    "overlay": {
+      "scrim": { "value": "rgba(11,13,15,0.55)", "comment": "Text-over-image legibility scrim" }
+    }
+  },
+  "spacing": {
+    "base": { "value": "8px", "comment": "Base unit. Scale: 4, 8, 16, 24, 32, 48, 64, 96, 128, 160px" },
+    "section": {
+      "desktop": { "value": "128px–160px", "comment": "Section vertical padding top/bottom on desktop" },
+      "mobile": { "value": "64px–96px", "comment": "Section vertical padding top/bottom on mobile" }
+    }
+  },
+  "radius": {
+    "sm": { "value": "2px", "comment": "Buttons, tags, small chips" },
+    "md": { "value": "4px", "comment": "Cards, images, inputs" },
+    "none": { "value": "0", "comment": "Full-bleed sections, dividers" },
+    "FORBIDDEN": { "comment": "radius-full / pill shapes — do not use. Anti-pattern per DESIGN_SYSTEM.md §7." }
+  },
+  "typography": {
+    "display": {
+      "family": "Big Shoulders Display",
+      "weights": [600, 700],
+      "source": "Google Fonts — next/font/google",
+      "comment": "Headlines only. Condensed, athletic. NOT Bebas Neue / Montserrat (generic template tells)."
+    },
+    "body": {
+      "family": "Public Sans",
+      "weights": [400, 500, 600],
+      "source": "Google Fonts — next/font/google",
+      "comment": "Body, captions, buttons. Clean grotesk. NOT Inter/Poppins (generic SaaS tell)."
+    },
+    "scale": {
+      "hero-h1": { "desktop": "clamp(2.75rem, 6vw, 5.5rem)", "mobile": "~2.25rem", "weight": 700, "family": "display" },
+      "section-h2": { "desktop": "clamp(2rem, 4vw, 3rem)", "mobile": "~1.75rem", "weight": 600, "family": "display" },
+      "card-h3": { "desktop": "1.5rem", "mobile": "1.25rem", "weight": 600, "family": "display" },
+      "body": { "desktop": "1rem", "lineHeight": "1.6", "weight": 400, "family": "body" },
+      "small": { "desktop": "0.8125rem", "mobile": "0.75rem", "weight": 500, "family": "body" },
+      "button": { "desktop": "0.9375rem", "mobile": "0.875rem", "weight": 600, "letterSpacing": "0.02em", "family": "body" }
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": { "value": "150ms", "comment": "Hover states, lightbox" },
+      "base": { "value": "350ms", "comment": "Page load reveals, scroll reveals" },
+      "slow": { "value": "600ms", "comment": "Reserved — not currently used" }
+    },
+    "easing": {
+      "out": { "value": "cubic-bezier(0.16, 1, 0.3, 1)", "comment": "All reveals. Snappy deceleration." }
+    },
+    "moments": {
+      "heroLoad": "fadeUp 16px translate, 80ms stagger, duration-base",
+      "scrollReveal": "fadeUp 24px, 15–20% viewport entry, duration-base, ease-out",
+      "heroZoom": "scale 1→1.05, 8–10s, linear, continuous",
+      "cardHover": "translateY(-4px) + brightness+8%, duration-fast, CSS only",
+      "lightbox": "scale + fade, duration-fast, AnimatePresence"
+    },
+    "reducedMotion": "All non-essential animations disabled. Content shown in final state immediately."
+  },
+  "nav": {
+    "height": { "desktop": "72px", "mobile": "64px" }
+  },
+  "container": {
+    "maxWidth": "1440px",
+    "padding": "clamp(24px, 5vw, 96px)"
+  },
+  "grid": {
+    "desktop": "12 columns (≥1024px)",
+    "tablet": "8 columns (640–1023px)",
+    "mobile": "4 columns (<640px)"
+  }
+}

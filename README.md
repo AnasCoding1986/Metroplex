@@ -1,7 +1,7 @@
 # Metroplex Sporting Complex
 
 > **Where Dhaka Comes to Play.**  
-> The official web presence for Metroplex Sporting Complex — Bangladesh's premier indoor multi-sports arena located in Khilkhet, Dhaka.
+> A concept website for Metroplex Sporting Complex, an indoor multi-sports arena in Khilkhet, Dhaka. This is a demo project, not the venue's official site.
 
 ---
 
